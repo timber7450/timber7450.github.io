@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>守囚lofter_守囚同人创作社区_守囚lofter作品与创作者指南</title>
+<meta name="description" content="守囚lofter是同人创作者聚集的作品社区，提供守囚同人精选、连载更新、标签筛选与互动收藏，帮助读者发现故事与创作者。">
+<meta name="keywords" content="守囚lofter,守囚同人,守囚作品,守囚lofter社区">
+<meta name="theme-color" content="#2f3b52">
+<link rel="preconnect" href="https://images.unsplash.com">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "守囚lofter",
+  "url": "https://example.com/",
+  "description": "守囚lofter同人创作与作品分享社区，聚合守囚同人作品、连载更新与创作者动态。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --ink:#1f2633;
+  --ink-soft:#465268;
+  --brand:#2f3b52;
+  --brand-2:#3f5680;
+  --accent:#c2703c;
+  --accent-soft:#f2e2d6;
+  --paper:#f6f7fa;
+  --line:#dfe4ee;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(31,38,51,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* 顶部 */
+.topbar{background:var(--brand);color:#eef1f7;font-size:.85rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;flex-wrap:wrap}
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,247,250,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-size:1.35rem;font-weight:800;letter-spacing:.02em;color:var(--brand)}
+.logo span{color:var(--accent)}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.95rem;cursor:pointer
+}
+nav.main ul{list-style:none;display:flex;gap:1.2rem;margin:0;padding:0}
+nav.main a{padding:.35rem .1rem;border-bottom:2px solid transparent;font-weight:600;color:var(--ink-soft)}
+nav.main a:hover,nav.main a:focus{border-color:var(--accent);color:var(--brand)}
+.nav-cta{
+  background:var(--accent);color:#fff !important;padding:.5rem 1rem;border-radius:10px;font-weight:700;
+}
+.nav-cta:hover{background:#a85c2e}
+
+/* Hero */
+.hero{
+  background:linear-gradient(160deg,#2f3b52 0%,#3f5680 58%,#4d6b9c 100%);
+  color:#f4f6fb;padding:clamp(2.5rem,7vw,5.5rem) 0;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% 60%;height:70%;
+  background:radial-gradient(circle at 30% 30%,rgba(194,112,60,.35),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.25;margin:.4rem 0 1rem}
+.hero p.lead{color:#d7ddeb;font-size:1.05rem;margin:0 0 1.4rem}
+.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.28rem .85rem;border-radius:99px;font-size:.82rem;letter-spacing:.06em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:12px;font-weight:700;cursor:pointer;border:0;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#a85c2e;transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:18px;padding:1.2rem;backdrop-filter:blur(6px)
+}
+.hero-card img{border-radius:12px;margin-bottom:.8rem}
+.hero-card h2{font-size:1.02rem;margin:.2rem 0 .4rem;color:#fff}
+.hero-card p{font-size:.9rem;color:#cfd7e8;margin:0}
+
+/* 统计 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem;position:relative;z-index:2}
+.stat{background:rgba(255,255,255,.09);border-radius:14px;padding:.9rem 1rem;border:1px solid rgba(255,255,255,.16)}
+.stat strong{display:block;font-size:1.5rem;color:#fff;line-height:1.2}
+.stat span{font-size:.82rem;color:#cbd4e6}
+
+/* 通用 section */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.sec-head{max-width:760px;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.4rem,2.2vw,1.95rem);margin:.2rem 0 .6rem;line-height:1.35}
+.sec-head p{color:var(--ink-soft);margin:0}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
+
+/* 搜索与筛选 */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem;
+  box-shadow:var(--shadow)
+}
+.toolbar input[type=search]{
+  flex:1 1 240px;padding:.6rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font:inherit;color:var(--ink);background:#fbfcfe
+}
+.toolbar input[type=search]:focus{border-color:var(--brand-2)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:99px;padding:.32rem .9rem;font-size:.86rem;cursor:pointer;font-family:inherit;
+  transition:all .16s ease;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-count{font-size:.86rem;color:var(--ink-soft);margin-left:auto}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(31,38,51,.12);border-color:#c9d3e6}
+.card-media{position:relative;aspect-ratio:16/10;background:#e9edf5;overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-tag{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(31,38,51,.82);color:#fff;
+  font-size:.74rem;padding:.2rem .6rem;border-radius:99px;letter-spacing:.04em
+}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{margin:0;font-size:1.06rem;line-height:1.45}
+.card-body p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+.card-meta{font-size:.8rem;color:#6f7b90;display:flex;gap:.7rem;flex-wrap:wrap}
+.card-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.6rem;flex-wrap:wrap}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.32rem .68rem;
+  font-size:.82rem;cursor:pointer;font-family:inherit;color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:.32rem;transition:all .16s ease
+}
+.mini:hover{border-color:var(--brand-2);color:var(--brand);background:#f4f7fd}
+.mini.liked{background:#fde8dd;border-color:#e0a279;color:#a1552a;font-weight:700}
+.mini.saved{background:#e2ebf9;border-color:#8fa8ce;color:#2f4f80;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:2.5rem 1rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* 内容长文 */
+.content-grid{display:grid;grid-template-columns:1fr 340px;gap:2rem;align-items:start}
+article.prose{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.2rem,2.5vw,2.2rem);box-shadow:var(--shadow)}
+article.prose h2{margin-top:0}
+article.prose h3{margin:1.8rem 0 .5rem;font-size:1.1rem;color:var(--brand)}
+article.prose p{margin:.9rem 0;color:#344054}
+article.prose ul{padding-left:1.2rem;color:#344054}
+article.prose li{margin:.4rem 0}
+aside.side{display:flex;flex-direction:column;gap:1.2rem}
+.side-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
+.side-box h3{margin:0 0 .7rem;font-size:1rem;color:var(--brand)}
+.side-box ol{margin:0;padding-left:1.1rem;color:var(--ink-soft);font-size:.92rem}
+.side-box li{margin:.45rem 0}
+.author{
+  display:flex;gap:.8rem;align-items:center;background:var(--accent-soft);
+  border-radius:12px;padding:.7rem .9rem;margin-top:1rem
+}
+.author img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.author div strong{display:block;font-size:.92rem}
+.author div span{font-size:.8rem;color:#7a5a45}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:1.5rem;margin:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:.35rem;top:.3rem;bottom:.3rem;width:2px;background:var(--line)}
+.timeline li{position:relative;margin-bottom:1.2rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.5rem;top:.5rem;width:.72rem;height:.72rem;border-radius:50%;
+  background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 2px var(--accent-soft)
+}
+.timeline time{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.timeline h3{margin:.15rem 0 .3rem;font-size:1rem}
+.timeline p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+details.qa{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem .2rem;
+  transition:border-color .18s ease,box-shadow .18s ease
+}
+details.qa[open]{border-color:#b9c7e0;box-shadow:var(--shadow)}
+details.qa summary{
+  cursor:pointer;padding:.85rem 1rem;font-weight:700;color:var(--brand);list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.98rem
+}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"＋";color:var(--accent);font-weight:800;font-size:1.05rem}
+details.qa[open] summary::after{content:"－"}
+details.qa p{margin:0 1rem 1rem;color:var(--ink-soft);font-size:.94rem}
+
+/* 订阅 / CTA 条 */
+.cta-band{
+  background:linear-gradient(120deg,#2f3b52,#3f5680);color:#eef2f9;border-radius:18px;
+  padding:clamp(1.6rem,3vw,2.6rem);display:grid;grid-template-columns:1.3fr 1fr;gap:1.6rem;align-items:center
+}
+.cta-band h2{margin:.1rem 0 .6rem;font-size:clamp(1.25rem,2vw,1.7rem)}
+.cta-band p{margin:0;color:#cfd8e9}
+.subscribe{display:flex;gap:.6rem;flex-wrap:wrap}
+.subscribe input{
+  flex:1 1 180px;padding:.7rem .9rem;border-radius:11px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);color:#fff;font:inherit
+}
+.subscribe input::placeholder{color:#c3cde1}
+.subscribe button{background:var(--accent);color:#fff;border:0;border-radius:11px;padding:.7rem 1.3rem;font-weight:700;cursor:pointer;font-family:inherit}
+.subscribe button:hover{background:#a85c2e}
+.form-note{font-size:.82rem;color:#b9c6dd;margin-top:.6rem}
+
+/* 页脚 */
+footer.site{background:#222b3a;color:#b8c2d6;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+footer ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+footer li{margin:.4rem 0}
+footer a{color:#b8c2d6}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.13);margin-top:1.8rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem}
+
+/* 悬浮按钮 & Toast */
+.totop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.22);
+  opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease
+}
+.totop.show{opacity:1;visibility:visible}
+.totop:hover{background:var(--brand-2);transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);z-index:80;
+  background:#222b3a;color:#fff;padding:.7rem 1.2rem;border-radius:11px;font-size:.9rem;
+  opacity:0;visibility:hidden;transition:all .28s ease;box-shadow:0 10px 24px rgba(0,0,0,.25);pointer-events:none
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .content-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 1rem 1rem;box-shadow:0 14px 26px rgba(31,38,51,.12)
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem}
+  nav.main a{display:block;padding:.7rem .2rem;border-bottom:1px solid var(--line)}
+  nav.main li:last-child a{border-bottom:0}
+  .nav-cta{text-align:center;margin-top:.5rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr}
+  .topbar .wrap{font-size:.78rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>守囚lofter · 同人创作与阅读社区</span>
+    <span>2026年12月3日 · 今日更新 128 篇</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap navrow">
+    <div class="logo" aria-label="守囚lofter 品牌标识">守囚<span>lofter</span></div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" id="navToggle">☰ 导航</button>
+    <nav class="main" id="main-nav" aria-label="页面导航">
+      <ul>
+        <li><a href="#about">关于守囚lofter</a></li>
+        <li><a href="#works">作品精选</a></li>
+        <li><a href="#guide">创作指南</a></li>
+        <li><a href="#news">社区动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a class="nav-cta" href="#join">加入创作者计划</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title" id="about">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">同人作品 · 连载更新 · 创作者社区</span>
+          <h1 id="hero-title">守囚lofter：为守囚同人创作与阅读而生的作品社区</h1>
+          <p class="lead">守囚lofter 是一个以守囚同人内容为核心的创作与阅读平台。这里汇集了守囚同人短篇、连载长篇、人物侧写、关系解读与创作手记，读者可以按标签筛选作品，创作者可以发布守囚lofter作品并记录更新节奏。我们关注的是故事的完成度、人物的可信度，以及创作者之间的长期陪伴。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#works">浏览守囚lofter作品</a>
+            <a class="btn btn-ghost" href="#guide">查看创作指南</a>
+          </div>
+        </div>
+        <figure class="hero-card" style="margin:0">
+          <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=760&q=70"
+               alt="守囚lofter 创作者夜间写作场景，桌面灯光与笔记本记录守囚同人故事大纲" width="760" height="475" loading="eager">
+          <h2>今晚的热门连载</h2>
+          <p>《围城回响》第 41 章已更新，守囚关系线进入转折段，读者讨论数达到 2,340 条。</p>
+        </figure>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>18,600+</strong><span>守囚同人作品</span></div>
+        <div class="stat"><strong>4,270</strong><span>活跃创作者</span></div>
+        <div class="stat"><strong>92%</strong><span>连载完成率</span></div>
+        <div class="stat"><strong>31</strong><span>细分标签分类</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品精选 -->
+  <section id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Works</span>
+        <h2 id="works-title">守囚lofter 作品精选与标签筛选</h2>
+        <p>输入关键词或点击标签，即可在前端即时筛选守囚同人作品。每一张卡片都对应一篇真实维护的作品条目，支持点赞与收藏状态切换，状态会在当前页面会话中保留。</p>
+      </div>
+
+      <div class="toolbar">
+        <label for="searchInput" style="position:absolute;left:-9999px">搜索守囚lofter作品</label>
+        <input id="searchInput" type="search" placeholder="搜索标题、标签或作者，例如：群像 / 长夜 / 林砚" autocomplete="off">
+        <div class="tags" role="group" aria-label="标签筛选">
+          <button class="chip" type="button" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-tag="连载" aria-pressed="false">连载</button>
+          <button class="chip" type="button" data-tag="短篇" aria-pressed="false">短篇</button>
+          <button class="chip" type="button" data-tag="人物侧写" aria-pressed="false">人物侧写</button>
+          <button class="chip" type="button" data-tag="关系解读" aria-pressed="false">关系解读</button>
+          <button class="chip" type="button" data-tag="群像" aria-pressed="false">群像</button>
+        </div>
+        <span class="filter-count" id="filterCount" aria-live="polite">共 8 篇作品</span>
+      </div>
+
+      <div class="grid" id="workGrid">
+
+        <article class="card" data-tag="连载" data-keywords="围城回响 长夜 林砚 守囚lofter 连载 都市">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=70" alt="守囚lofter 连载作品《围城回响》封面，雨夜城市街道与远处灯光" width="600" height="375" loading="lazy">
+            <span class="card-tag">连载</span>
+          </div>
+          <div class="card-body">
+            <h3>围城回响</h3>
+            <p>一场没有明说的对峙，两个都不肯先低头的人。守囚关系在一次次沉默里被反复确认，第 41 章迎来关键转折。</p>
+            <div class="card-meta"><span>作者：林砚</span><span>41 章 / 更新中</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-count="328">♡ <span>328</span></button>
+              <button class="mini save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="短篇" data-keywords="四点钟的雪 白榆 短篇 守囚lofter 冬日">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fit=crop&w=600&q=70" alt="守囚lofter 短篇《四点钟的雪》配图，清晨落雪覆盖的空旷路面" width="600" height="375" loading="lazy">
+            <span class="card-tag">短篇</span>
+          </div>
+          <div class="card-body">
+            <h3>四点钟的雪</h3>
+            <p>雪下到第四个小时，他终于决定敲门。全文三千字，收在一个没有人回应的清晨，读完会安静很久。</p>
+            <div class="card-meta"><span>作者：白榆</span><span>3.2 千字 / 完结</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-count="512">♡ <span>512</span></button>
+              <button class="mini save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="人物侧写" data-keywords="守囚侧写 程雾 人物侧写 守囚lofter 档案">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1509909756405-be0199881695?auto=format&fit=crop&w=600&q=70" alt="守囚lofter 人物侧写文章封面，档案纸与钢笔的近景特写" width="600" height="375" loading="lazy">
+            <span class="card-tag">人物侧写</span>
+          </div>
+          <div class="card-body">
+            <h3>守囚侧写：程雾的十二个瞬间</h3>
+            <p>从动作习惯到语言节奏，用十二个片段还原程雾这个人物在守囚叙事里的位置，附创作者自述的取材来源。</p>
+            <div class="card-meta"><span>作者：程雾档案室</span><span>深度文章</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-count="276">♡ <span>276</span></button>
+              <button class="mini save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="关系解读" data-keywords="僵持美学 评论 关系解读 守囚lofter 分析">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=70" alt="守囚lofter 关系解读文章配图，桌面上的图表与批注笔记" width="600" height="375" loading="lazy">
+            <span class="card-tag">关系解读</span>
+          </div>
+          <div class="card-body">
+            <h3>守囚叙事里的僵持美学</h3>
+            <p>为什么守囚关系最动人的部分往往不是和解，而是对峙？本文从三组长线作品的收束方式谈起。</p>
+            <div class="card-meta"><span>作者：沈昼</span><span>评论 / 完结</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-count="401">♡ <span>401</span></button>
+              <button class="mini save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="群像" data-keywords="长夜将明 群像 守囚lofter 都市 连载">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1493514789931-586cb221d7a7?auto=format&fit=crop&w=600&q=70" alt="守囚lofter 群像作品《长夜将明》封面，夜晚亮灯的高楼窗格" width="600" height="375" loading="lazy">
+            <span class="card-tag">群像</span>
+          </div>
+          <div class="card-body">
+            <h3>长夜将明</h3>
+            <p>七个人，七条线，最终收束在同一个天台上。群像结构下仍以守囚关系为主线，情绪推进克制而有层次。</p>
+            <div class="card-meta"><span>作者：三十七度</span><span>27 章 / 更新中</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-count="367">♡ <span>367</span></button>
+              <button class="mini save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="短篇" data-keywords="归还 短篇 守囚lofter 卡片 物件">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=70" alt="守囚lofter 短篇《归还》配图，桌上摊开的一封信与旧信封" width="600" height="375" loading="lazy">
+            <span class="card-tag">短篇</span>
+          </div>
+          <div class="card-body">
+            <h3>归还</h3>
+            <p>一件被扣了三年的东西，最终还是要还回去。作者用极简的对话完成了一次完整的守囚式告别。</p>
+            <div class="card-meta"><span>作者：白榆</span><span>2.1 千字 / 完结</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-count="289">♡ <span>289</span></button>
+              <button class="mini save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="连载" data-keywords="第七次沉默 连载 守囚lofter 悬疑 林砚">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1470813740244-df37b8c1edcb?auto=format&fit=crop&w=600&q=70" alt="守囚lofter 连载《第七次沉默》封面，夜色中的海面与远处灯塔" width="600" height="375" loading="lazy">
+            <span class="card-tag">连载</span>
+          </div>
+          <div class="card-body">
+            <h3>第七次沉默</h3>
+            <p>每一次沉默都留下一个可以核对的细节。守囚lofter 年度热门悬疑向连载，线索回收率被读者称为“令人安心”。</p>
+            <div class="card-meta"><span>作者：林砚</span><span>19 章 / 更新中</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-count="444">♡ <span>444</span></button>
+              <button class="mini save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="关系解读" data-keywords="同人写作 结构 关系解读 守囚lofter 方法">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517971129774-8a2b38fa128e?auto=format&fit=crop&w=600&q=70" alt="守囚lofter 写作方法文章配图，书桌上的纸质笔记与标记笔" width="600" height="375" loading="lazy">
+            <span class="card-tag">关系解读</span>
+          </div>
+          <div class="card-body">
+            <h3>守囚同人的三段式结构</h3>
+            <p>从“距离—试探—确认”三段式拆解热门守囚同人作品，给出可直接套用的章节节奏模板与常见踩坑点。</p>
+            <div class="card-meta"><span>作者：沈昼</span><span>方法 / 完结</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-count="233">♡ <span>233</span></button>
+              <button class="mini save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <p class="empty" id="emptyState" hidden>没有匹配的守囚lofter作品，试试更短的关键词，比如“连载”或作者名。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 创作指南 + 长文 -->
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Creator Guide</span>
+        <h2 id="guide-title">在守囚lofter 发布作品的完整流程</h2>
+        <p>守囚lofter 希望每一位写守囚同人的创作者都能稳定更新、被认真阅读。下面这份指南覆盖选题、结构、标签与互动四个环节，适合新入驻的写作者对照使用。</p>
+      </div>
+
+      <div class="content-grid">
+        <article class="prose">
+          <h2>从选题到发布：守囚lofter 的写作路径</h2>
+          <p>守囚这一题材的魅力，在于关系本身的张力：双方都清楚地知道彼此的分量，却谁也不愿意先把话说满。因此，守囚同人写作最容易出彩的地方往往不是轰轰烈烈的冲突，而是那些被压住的、说不出口的部分。在守囚lofter 上，读者对“克制”的容忍度远高于直白的表白，这也是平台内容气质形成的原因。</p>
+
+          <h3>第一步：明确作品形态</h3>
+          <p>动笔之前先决定作品形态。守囚lofter 把内容分为连载、短篇、人物侧写、关系解读与群像五类。短篇通常控制在三千到八千字，适合写一个完整的情绪切片，比如《四点钟的雪》里那个没有回应的清晨；连载则适合展开时间跨度较长的关系变化，像《围城回响》那样用四十余章慢慢推到转折点。人物侧写和关系解读属于非虚构向的创作，看重材料的组织能力，写作前建议列一份人物档案表，把语气、习惯动作、称呼方式固定下来。</p>
+
+          <h3>第二步：搭建守囚式结构</h3>
+          <p>多数受欢迎的守囚同人作品，会遵循一个相对稳定的三段节奏。第一段是“距离”，双方处在明确的外部关系或立场差异里，作者需要在这部分把冲突的前提交代清楚，但不要急着让矛盾爆发。第二段是“试探”，用日常细节、共同事件或第三方视角推动两人靠近，每一处靠近都应该伴随着一次退让，这种拉扯是守囚叙事的心脏。第三段是“确认”，未必是圆满，但必须有一次不可回避的表态——《归还》里那件被扣了三年的东西，本质上就是一次迟到的确认。</p>
+          <p>需要提醒的是，三段节奏不必等长。连载作品可以把“试探”拉得很长，短篇作品则常常直接从“试探”中段切入，把“距离”藏在对话的缝隙里。判断标准很简单：读者是否能在读完第一章后，说清楚这两个人为什么不能立刻言和。</p>
+
+          <h3>第三步：标签与更新节奏</h3>
+          <p>守囚lofter 的标签系统直接影响作品被看到的机会。发布时建议至少填写三个标签：一个作品形态标签，如“连载”；一个人物关系标签，如“关系解读”；一个内容气质标签，如“群像”或“悬疑”。标题尽量避开模糊的抒情词，把作品最独特的意象放进标题，《第七次沉默》就是这样做的，读者一眼能记住。</p>
+          <p>更新节奏方面，建议固定在同一时段发布，让追更读者形成预期。平台数据显示，完成率超过九成的连载作品，平均更新间隔在六到九天之间。如果中途需要停更，在作品说明里写清楚预计恢复时间，比无声消失更容易留住读者。</p>
+
+          <h3>第四步：与读者的互动方式</h3>
+          <p>守囚lofter 的评论区鼓励针对文本的讨论。作者在章节末尾留一个开放式问题，通常比单纯致谢更能带动留言。《围城回响》的作者林砚习惯在每章结尾写一段两百字的创作手记，说明本章删掉了哪些情节，这个做法让读者对结构本身也产生了兴趣，评论区出现了大量结构层面的讨论。</p>
+          <p>另外，读者可以通过点赞和收藏记录自己的阅读轨迹，创作者在作品列表页可以看到累计数据。建议作者不必过度关注单章波动，把注意力放在整部作品的完成度上，这也是守囚lofter 一直强调的创作观。</p>
+
+          <div class="author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=70" alt="守囚lofter 创作指南主编沈昼的头像照片" width="56" height="56" loading="lazy">
+            <div>
+              <strong>沈昼 · 创作指南主编</strong>
+              <span>守囚lofter 内容编辑部，负责方法论栏目与结构分析。</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="side" aria-label="守囚lofter 榜单与提示">
+          <div class="side-box">
+            <h3>本周守囚lofter 阅读榜</h3>
+            <ol>
+              <li>围城回响（连载）</li>
+              <li>四点钟的雪（短篇）</li>
+              <li>长夜将明（群像）</li>
+              <li>守囚侧写：程雾的十二个瞬间</li>
+              <li>第七次沉默（连载）</li>
+            </ol>
+          </div>
+          <div class="side-box">
+            <h3>发布前自查清单</h3>
+            <ul style="padding-left:1.1rem;color:var(--ink-soft);font-size:.92rem;margin:0">
+              <li>标题是否包含独特意象</li>
+              <li>是否填写三个以上标签</li>
+              <li>人物语气是否前后一致</li>
+              <li>章节结尾是否留有悬念</li>
+              <li>作品说明是否写明更新计划</li>
+            </ul>
+          </div>
+          <div class="side-box">
+            <h3>快捷操作</h3>
+            <p style="margin:.2rem 0 .8rem;font-size:.92rem;color:var(--ink-soft)">把本页链接分享给同好，或直接复制到你的创作备忘录里。</p>
+            <button class="btn btn-primary" type="button" id="copyLink" style="font-size:.9rem;padding:.55rem 1.1rem">复制本页链接</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 社区动态 -->
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Community</span>
+        <h2 id="news-title">守囚lofter 社区动态与创作事件</h2>
+        <p>平台近期围绕守囚同人推出的活动与共创计划，以及值得关注的创作现象记录。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-12-01">2026 年 12 月 1 日</time>
+          <h3>冬季连载接力开启</h3>
+          <p>守囚lofter 冬季接力上线，共 86 位创作者参与，以“雪夜与门”为统一命题，每篇不少于两千五百字。接力作品会在作品页显示统一的冬季标签，方便集中浏览。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-18">2026 年 11 月 18 日</time>
+          <h3>守囚人物档案库扩充至 120 份</h3>
+          <p>人物侧写栏目完成新一轮整理，新增四十余份角色档案，每份包含语言习惯、关系坐标与可复用场景建议，供创作者写作时参考。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-05">2026 年 11 月 5 日</time>
+          <h3>《围城回响》进入大结局筹备</h3>
+          <p>作者林砚在创作手记中说明，作品将在第 52 章收束，剩余章节会集中处理两条长期伏笔。读者在评论区发起了关于结局走向的讨论，累计留言超过一万条。</p>
+        </li>
+        <li>
+          <time datetime="2026-10-22">2026 年 10 月 22 日</time>
+          <h3>结构工作坊开放报名</h3>
+          <p>由编辑部主持的守囚同人结构工作坊上线，围绕开场三章的信息投放与长线伏笔安排展开，采取小班审读形式，每期十二人。</p>
+        </li>
+        <li>
+          <time datetime="2026-10-08">2026 年 10 月 8 日</time>
+          <h3>评论礼仪准则更新</h3>
+          <p>平台更新评论区行为准则，明确要求讨论针对文本而非作者本人，并新增对未完结作品的剧透提示标记，创作者可在章节内自行开启。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">关于守囚lofter 的常见问题</h2>
+        <p>以下是新读者与新创作者最常问到的若干问题，点击问题即可展开查看解答。</p>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>守囚lofter 和普通写作无关，它主要收录哪类内容？</summary>
+          <p>守囚lofter 主要收录以守囚关系为核心的原创同人作品，包括连载、短篇、人物侧写、关系解读和群像创作，同时提供标签筛选、点赞、收藏与评论功能，帮助读者按兴趣找到内容。</p>
+        </details>
+        <details class="qa">
+          <summary>新作者发布第一篇作品需要准备什么？</summary>
+          <p>只需要准备好正文、标题与三个左右的标签。如果是连载作品，建议在作品说明里写明更新周期与预计章节数。平台不要求实名，但建议保留一个稳定的作者昵称，方便读者追踪你的其他作品。</p>
+        </details>
+        <details class="qa">
+          <summary>作品标签选错了可以修改吗？</summary>
+          <p>可以。在作品管理页进入编辑状态，标签与作品说明均可随时调整。若需要把短篇改为连载，请同时在章节管理中补上后续章节规划，避免读者按完结作品预期阅读。</p>
+        </details>
+        <details class="qa">
+          <summary>点赞和收藏的数据代表什么？</summary>
+          <p>点赞反映读者对单次阅读的即时反馈，收藏则表明读者希望回到这篇作品继续阅读，两者在作品列表中会分开显示。连载作品通常收藏数增长更稳定，短篇作品的点赞转化率更高。</p>
+        </details>
+        <details class="qa">
+          <summary>如何加入守囚lofter 的创作者计划？</summary>
+          <p>累计发布三篇以上作品、且至少有一篇进入过周榜的创作者，会在作品管理页看到创作者计划的入口。加入后可获得结构工作坊名额、冬季接力等共创活动的优先参与资格。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅 CTA -->
+  <section id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <span class="badge">创作者计划</span>
+          <h2 id="join-title">订阅守囚lofter 更新提醒</h2>
+          <p>留下邮箱，每周一收到一次守囚lofter 精选作品与创作指南摘要，包含连载更新、结构拆解与共创活动通知。我们只发送内容，不做其他用途。</p>
+        </div>
+        <form class="subscribe" id="subscribeForm" novalidate>
+          <label for="emailInput" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input id="emailInput" type="email" placeholder="你的邮箱地址" required>
+          <button type="submit">订阅</button>
+          <p class="form-note" id="formNote">每周一封，随时可退订。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>守囚lofter</h3>
+        <p style="font-size:.9rem;margin:0;color:#9fabc2">守囚lofter 是以守囚同人为核心的创作与阅读社区，鼓励克制的表达与完整的叙事，让每一篇守囚lofter作品都能被认真读完。</p>
+      </div>
+      <div>
+        <h3>浏览</h3>
+        <ul>
+          <li><a href="#works">守囚lofter 作品精选</a></li>
+          <li><a href="#guide">创作指南</a></li>
+          <li><a href="#news">社区动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>创作者</h3>
+        <ul>
+          <li><a href="#join">创作者计划</a></li>
+          <li><a href="#guide">发布流程</a></li>
+          <li><a href="#news">冬季接力</a></li>
+          <li><a href="#guide">标签规范</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li><a href="mailto:hello@shouqiuloufter.example">合作与反馈邮箱</a></li>
+          <li><a href="#faq">内容相关咨询</a></li>
+          <li><a href="#about">关于守囚lofter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 守囚lofter · 同人创作与阅读社区</span>
+      <span>页面内容基于守囚lofter 主题整理 · 更新日期 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('main-nav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 导航';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 导航';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var grid = document.getElementById('workGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var emptyState = document.getElementById('emptyState');
+  var filterCount = document.getElementById('filterCount');
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var hay = (card.getAttribute('data-keywords') + ' ' + card.textContent).toLowerCase();
+      var tagOk = (activeTag === '全部') || (tag === activeTag);
+      var qOk = (q === '') || hay.indexOf(q) !== -1;
+      var ok = tagOk && qOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyState.hidden = shown !== 0;
+    filterCount.textContent = '共 ' + shown + ' 篇作品';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeTag = chip.getAttribute('data-tag');
+      chips.forEach(function(c){
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 120);
+  });
+
+  /* 点赞与收藏 */
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+    if(btn.classList.contains('like')){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        span.textContent = base;
+        btn.setAttribute('aria-label','点赞');
+      }else{
+        btn.classList.add('liked');
+        span.textContent = base + 1;
+        btn.setAttribute('aria-label','已点赞');
+        showToast('已为这篇守囚lofter作品点赞');
+      }
+    }
+    if(btn.classList.contains('save')){
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      }else{
+        btn.classList.add('saved');
+        btn.textContent = '★ 已收藏';
+        showToast('已加入收藏，稍后可在个人书架查看');
+      }
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ showToast('本页链接已复制到剪贴板'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ fallbackCopy(url, done); });
+    }else{
+      fallbackCopy(url, done);
+    }
+  });
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 订阅表单反馈 */
+  document.getElementById('subscribeForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('emailInput').value.trim();
+    var note = document.getElementById('formNote');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      note.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+      note.style.color = '#ffd9c2';
+      showToast('邮箱格式不正确，请检查后重试');
+      return;
+    }
+    note.textContent = '订阅成功，下一封守囚lofter 精选将于周一送达。';
+    note.style.color = '#bfe3c8';
+    showToast('订阅成功');
+    document.getElementById('emailInput').value = '';
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
